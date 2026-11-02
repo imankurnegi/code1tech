@@ -176,6 +176,15 @@ const EngineerAsAService = () => {
 
   const serviceData = data?.serviceData?.data;
 
+  // ACF checkbox returns ["yes"] when checked, false/[] when unchecked
+const isChecked = (v: unknown) =>
+  Array.isArray(v) ? v.includes("yes") : v === "yes" || v === true;
+
+const toSlugs = (cats: unknown): string[] =>
+  Array.isArray(cats)
+    ? cats.map((c: any) => c?.slug).filter((s): s is string => Boolean(s))
+    : [];
+
    const showRecent = isChecked(pageData?.all);
     const showBlogRecent = isChecked(pageData?.blog_all);
     const categorySlugs = toSlugs(pageData?.blog_category);
