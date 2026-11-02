@@ -378,10 +378,10 @@ const toSlugs = (cats: unknown): string[] =>
   Array.isArray(cats)
     ? cats.map((c: any) => c?.slug).filter((s): s is string => Boolean(s))
     : [];
-  const showRecent = isChecked(pageData?.all);
-    const showBlogRecent = isChecked(pageData?.blog_all);
-    const categorySlugs = toSlugs(pageData?.blog_category);
-    const caseCategorySlugs = toSlugs(pageData?.case_category);
+  const showRecent = isChecked(servicePage?.all);
+    const showBlogRecent = isChecked(servicePage?.blog_all);
+    const categorySlugs = toSlugs(servicePage?.blog_category);
+    const caseCategorySlugs = toSlugs(servicePage?.case_category);
 
     const showBlogs = showBlogRecent || categorySlugs.length > 0;
     const showCases = showRecent || caseCategorySlugs.length > 0;
@@ -389,13 +389,13 @@ const toSlugs = (cats: unknown): string[] =>
     const { data: relatedPostsData } = useQuery({
       queryKey: ["relatedPosts", showBlogRecent ? "recent" : categorySlugs],
       queryFn: () => api.getAllPosts(showBlogRecent ? [] : categorySlugs, 3),
-      enabled: !!pageData && showBlogs,
+      enabled: !!servicePage && showBlogs,
     });
 
     const { data: relatedCaseData } = useQuery({
       queryKey: ["relatedCase", showRecent ? "recent" : caseCategorySlugs],
       queryFn: () => api.getRelatedCaseStudies(showRecent ? [] : caseCategorySlugs, 3),
-      enabled: !!pageData && showCases,
+      enabled: !!servicePage && showCases,
     });
 
   if (isLoading) return <LoadingSkeleton />;
